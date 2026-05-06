@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Data Siswa
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <h2 class="mb-4">
+            📚 Data Siswa
+        </h2>
+
+        <!-- Form -->
+        <form action="/tambah" method="POST">
+
+            <div class="row">
+
+                <div class="col-md-5">
+
+                    <input type="text" name="nama" class="form-control" placeholder="Nama siswa" required>
+
+                </div>
+
+                <div class="col-md-5">
+
+                    <input type="number" name="umur" class="form-control" placeholder="Umur" required>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Tambah
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Table -->
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Umur</th>
+                    <th>Aksi</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for s in siswa %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+                    <td>{{ s[1] }}</td>
+
+                    <td>{{ s[2] }}</td>
+
+                    <td>
+
+                        <a href="/edit/{{ s[0] }}" class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a href="/hapus/{{ s[0] }}" class="btn btn-danger btn-sm">
+                            Hapus
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
